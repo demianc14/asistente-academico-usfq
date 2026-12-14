@@ -29,6 +29,54 @@ código verifica**.
 - **Evaluación** (`asistente.evaluacion`, `evals/`): 40 preguntas para el RAG (30 con respuesta,
   10 sin ella), 17 escenarios con guion para el agente y corridas guardadas caso por caso.
 
+## Capturas
+
+Salida real del código en la terminal, dibujada por `scripts/capturas.py`. **En las cuatro el LLM
+es un cliente de guion, no Gemini**: las respuestas y las propuestas están escritas de antemano, y
+lo que se ejecuta de verdad es la búsqueda, la verificación de citas y `verificar_plan`. Ninguna
+usa claves. Todas necesitan `pip install -e ".[dev]"`; las dos del RAG necesitan además la base
+con los documentos (`python -m asistente.etl`, `scripts/descargar_fuentes.py`, que usa la red una
+vez, y `python -m asistente.rag.ingesta`). La fuente es Menlo o DejaVu Sans Mono.
+
+### Respuesta con cita verificada
+
+![Pregunta sobre el reglamento, respuesta y cita literal resaltada](docs/img/rag-respuesta.png)
+
+```bash
+.venv/bin/python scripts/capturas.py generar rag-respuesta
+```
+
+### Abstención
+
+![El verificador rechaza una cita inventada y el asistente se abstiene](docs/img/rag-abstencion.png)
+
+```bash
+.venv/bin/python scripts/capturas.py generar rag-abstencion
+```
+
+### El planificador rechaza lo que no cumple
+
+Con datos ficticios y dos escenarios congelados (`ag-11` y `ag-06`). **Cliente de guion, no
+Gemini.**
+
+![verificar_plan rechaza un curso inventado y un prerrequisito que falta](docs/img/agente-plan.png)
+
+```bash
+.venv/bin/python scripts/capturas.py generar agente-plan
+```
+
+### Evaluaciones
+
+La del agente usa **cliente de guion, no Gemini**: mide el bucle y el guion, no a Gemini. La
+recuperación sale de la corrida guardada. El 28 de 30 cuenta las 30 preguntas con respuesta: dev
+20 de 20 y test 8 de 10, y test no es limpio porque el buscador se ajustó viendo las 30.
+
+![Resumen de la evaluación del agente y de la recuperación](docs/img/evaluacion.png)
+
+```bash
+.venv/bin/python scripts/capturas.py generar evaluacion
+```
+
 ## Cómo correrlo
 
 ```bash

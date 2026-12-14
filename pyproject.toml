@@ -20,6 +20,7 @@ dev = [
     "ruff>=0.6",
     "mypy>=1.11",
     "types-PyYAML",
+    "pillow>=10.1",  # solo para dibujar las capturas de docs/img/ (scripts/capturas.py)
 ]
 
 [tool.setuptools.packages.find]
@@ -27,6 +28,7 @@ where = ["src"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+pythonpath = ["scripts"]
 addopts = "-q"
 
 [tool.ruff]
